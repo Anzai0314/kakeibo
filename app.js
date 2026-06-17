@@ -246,7 +246,7 @@ function renderHome() {
         <i class="ti ti-cash-banknote" style="color:var(--income)" aria-hidden="true"></i>売上を記録
       </button>
       <button class="btn fab" onclick="openModal('addExpense')">
-        <i class="ti ti-receipt-2" style="color:var(--expense)" aria-hidden="true"></i>経費を記録
+        <i class="ti ti-receipt" style="color:var(--expense)" aria-hidden="true"></i>経費を記録
       </button>
     </div>
 
@@ -273,7 +273,7 @@ function renderEntryListItem(entry, accMap) {
   const amount = mainLine.amount;
   const title = isSales ? (entry.memo || "売上") : (accMap[mainLine.accountId]?.name || entry.memo || "経費");
   const sub = `${fmtDate(entry.date)}・${accMap[otherLine.accountId]?.name || ""}`;
-  const icon = isSales ? "ti-bike" : (accMap[mainLine.accountId]?.icon || "ti-receipt-2");
+  const icon = isSales ? "ti-bike" : (accMap[mainLine.accountId]?.icon || "ti-receipt");
 
   return `
   <div class="list-item" onclick="openModal('entryDetail', {id:'${entry.id}'})">
@@ -394,7 +394,7 @@ function renderAddExpenseModal() {
       <div class="cat-grid" id="expense-cat-grid">
         ${expAccounts.map(a => `
           <button type="button" class="cat-chip ${a.id === selectedCat ? "active" : ""}" data-cat="${a.id}" onclick="selectExpenseCat('${a.id}')">
-            <i class="ti ${a.icon || "ti-receipt-2"}" aria-hidden="true"></i>${escapeHtml(a.name)}
+            <i class="ti ${a.icon || "ti-receipt"}" aria-hidden="true"></i>${escapeHtml(a.name)}
           </button>
         `).join("")}
         <button type="button" class="cat-chip" onclick="openModal('addAccount', {type:'expense', returnTo:'addExpense'})">
@@ -591,7 +591,7 @@ function renderAccountBalanceRow(accountId, accMap, balances) {
 function renderAddAccountModal() {
   const type = state.modal.payload.type || "expense";
   const titleMap = { bank: "銀行口座を追加", card: "クレジットカードを追加", expense: "経費カテゴリを追加" };
-  const iconMap = { bank: "ti-building-bank", card: "ti-credit-card", expense: "ti-receipt-2" };
+  const iconMap = { bank: "ti-building-bank", card: "ti-credit-card", expense: "ti-receipt" };
 
   return modalWrap(`
     <h2 style="font-size:17px; font-weight:500; margin:0 0 16px;">${titleMap[type]}</h2>
