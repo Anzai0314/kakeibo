@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /kakeibo_accounts/{docId} {
+      allow read, write: if true;
+    }
+    match /kakeibo_entries/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
