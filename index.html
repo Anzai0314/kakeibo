@@ -139,7 +139,18 @@ table.ledger th{color:var(--text-2); font-weight:500; font-size:12px;}
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch((err) => console.warn("SW registration failed", err));
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      // 新しいService Workerが見つかったら、有効化を待たずに更新チェックする
+      reg.update();
+    }).catch((err) => console.warn("SW registration failed", err));
+  });
+
+  // 新しいService Workerが有効化されたら、最新ファイルを使うために1回だけ自動リロード
+  let refreshed = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshed) return;
+    refreshed = true;
+    window.location.reload();
   });
 }
 </script>
